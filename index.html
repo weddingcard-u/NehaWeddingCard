@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Neha weds Pranjal. Shubh Vivah on 31 January 2027 in Bikaner. Haldi, Sangeet and Wedding functions, venue map and RSVP on WhatsApp.">
+<meta name="description" content="Neha weds Pranjal. Shubh Vivah on 31 January 2027 in Bikaner. Haldi, Sangeet and Wedding functions, photo wall and venue map.">
 <meta name="robots" content="noindex, nofollow">
 <title>Neha weds Pranjal | Shubh Vivah 31.01.2027</title>
 
@@ -20,7 +20,7 @@
 <style>
 :root{
   --maroon:#5a0f1c; --ruby:#9b1b30; --gold:#d4a24c; --gold-light:#f3d78b;
-  --saffron:#e8862a; --cream:#fff6e6; --ink:#2b0a10; --wa:#128c45;
+  --saffron:#e8862a; --cream:#fff6e6; --ink:#2b0a10;
   --display:'Cinzel','Times New Roman',serif; --body:'Cormorant Garamond',Georgia,serif;
   color-scheme: light;
 }
@@ -69,11 +69,11 @@ h2{font-family:var(--display);font-size:clamp(26px,6vw,38px);letter-spacing:.06e
 .letter{font-size:22px;line-height:1.7;font-style:italic}
 
 /* Scratch */
-.scratch-wrap{position:relative;width:min(92vw,520px);height:230px;margin:0 auto;border-radius:16px;overflow:hidden;box-shadow:0 14px 40px rgba(90,15,28,.35);border:2px solid var(--gold)}
-.scratch-under{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#fff1cf,#f6d88d);color:var(--maroon)}
+.scratch-wrap{position:relative;width:min(92vw,520px);height:230px;margin:0 auto;border-radius:16px;overflow:hidden;box-shadow:0 14px 40px rgba(90,15,28,.35);border:2px solid var(--gold);background:linear-gradient(135deg,#fff1cf,#f6d88d)}
+.scratch-under{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--maroon)}
 .scratch-under b{font-family:var(--display);font-size:clamp(26px,6vw,36px);letter-spacing:.05em}
 .scratch-under span{font-size:20px;font-style:italic}
-canvas#scratch{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
+canvas#scratch-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:none;z-index:2}
 .hint{margin-top:14px;font-size:16px;font-style:italic;color:var(--ruby)}
 
 /* Functions */
@@ -93,38 +93,39 @@ canvas#scratch{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair
 
 /* Photo Wall */
 .wall{background:linear-gradient(180deg,#fff0cf,#f6d9a0);padding:90px 22px 100px;overflow:hidden;position:relative}
+.wall::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(155,27,48,.06) 0 2px,transparent 2px 46px);pointer-events:none}
 .wall .wrap{max-width:1040px;position:relative;z-index:1}
 .frames{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
 @media (max-width:700px){.frames{grid-template-columns:repeat(2,1fr);gap:18px}}
+.hang{transform-origin:50% 0;animation:swing 6s ease-in-out infinite}
+.hang:nth-child(2){animation-delay:-3s}.hang:nth-child(3){animation-delay:-1.5s}.hang:nth-child(4){animation-delay:-4.5s}
+@keyframes swing{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
 .string{width:2px;height:50px;margin:0 auto;background:var(--maroon)}
 .photo{position:relative;background:linear-gradient(145deg,#d4a24c,#f3d78b,#b8862e);padding:12px;border-radius:6px;box-shadow:0 14px 26px rgba(43,10,16,.3)}
 .photo button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
-.photo .inner{position:relative;aspect-ratio:3/4;background:#3d0710;border:6px double #3d0710;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--gold-light);font-family:var(--display);font-size:15px;padding:12px}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.photo .inner{position:relative;aspect-ratio:3/4;background:#3d0710;border:6px double #3d0710;overflow:hidden}
+.photo img,.photo svg.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .cap{display:block;font-family:var(--display);font-size:20px;color:var(--maroon);margin-top:12px;letter-spacing:.08em}
 
 /* Lightbox */
 #lightbox{position:fixed;inset:0;z-index:90;background:rgba(20,4,8,.92);display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
-#lightbox img{max-width:100%;max-height:88vh;border:6px solid var(--gold);border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#lightbox img,#lightbox svg{max-width:100%;max-height:88vh;border:6px solid var(--gold);border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 #lightbox .close{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;background:var(--gold);color:var(--maroon);border:0;border-radius:50%;width:44px;height:44px;font-size:22px;font-weight:700;cursor:pointer}
 
 /* Buttons & Venue */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:8px 6px;padding:14px 24px;border-radius:40px;background:var(--ruby);color:var(--gold-light);text-decoration:none;font-family:var(--display);font-size:14px;letter-spacing:.12em;border:0;cursor:pointer;box-shadow:0 8px 20px rgba(155,27,48,.35);transition:transform .25s;-webkit-tap-highlight-color:transparent}
 .btn:hover,.btn:focus-visible{transform:translateY(-3px);outline:2px solid var(--gold);outline-offset:3px}
-.btn.wa{background:var(--wa);color:#fff;box-shadow:0 8px 20px rgba(18,140,69,.35)}
 .venue{background:#fff0d2;border:1px dashed var(--ruby);border-radius:18px;padding:28px 22px}
 .venue h3{font-family:var(--display);color:var(--maroon);font-size:26px;margin-bottom:6px}
 
-/* Countdown & RSVP */
-.countdown,.firm{background:var(--maroon);color:var(--gold-light)}
+/* Countdown */
+.countdown{background:var(--maroon);color:var(--gold-light)}
 .count{display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap}
 .count div{min-width:78px;padding:14px 8px;border:1px solid var(--gold);border-radius:10px;background:rgba(0,0,0,.25)}
 .count b{display:block;font-family:var(--display);font-size:32px;color:var(--gold-light)}
 .count span{font-size:12px;letter-spacing:.15em;text-transform:uppercase;font-family:var(--display);color:var(--gold)}
 .count-label{font-style:italic;font-size:20px}
 .count-done{font-family:var(--display);font-size:22px;color:var(--gold-light);margin-top:20px}
-.firm .names-line{font-family:var(--display);font-size:20px;letter-spacing:.06em;margin:6px 0}
-.firm .small{font-size:17px;font-style:italic;opacity:.85;margin-top:8px}
 
 footer{padding:40px 20px 110px;text-align:center;background:#2b0a10;color:var(--gold);font-family:var(--display);font-size:13px;letter-spacing:.2em}
 footer p+p{margin-top:8px;color:var(--gold-light)}
@@ -134,7 +135,6 @@ footer p+p{margin-top:8px;color:var(--gold-light)}
 .nav::-webkit-scrollbar{display:none}
 .nav a,.nav button{color:var(--gold-light);text-decoration:none;font-family:var(--display);font-size:11px;letter-spacing:.08em;padding:8px 9px;border-radius:20px;background:none;border:0;cursor:pointer;white-space:nowrap}
 .nav a:focus-visible,.nav a:hover,.nav button:focus-visible,.nav button:hover{background:var(--ruby)}
-.nav .wa-tab{color:#7ef0a8}
 
 #progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--saffron),var(--gold),var(--ruby));z-index:70}
 #toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--maroon);color:var(--gold-light);padding:10px 18px;border-radius:24px;font-size:16px;z-index:80;opacity:0;transition:opacity .3s;pointer-events:none;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -178,7 +178,7 @@ footer p+p{margin-top:8px;color:var(--gold-light)}
   <div class="wrap">
     <h2>Scratch To Reveal</h2>
     <div class="rule">✦</div>
-    <div class="scratch-wrap">
+    <div class="scratch-wrap" id="scratch-wrap">
       <div class="scratch-under">
         <b>31 JAN 2027</b>
         <span>Shubh Vivah • Bikaner</span>
@@ -256,15 +256,6 @@ footer p+p{margin-top:8px;color:var(--gold-light)}
   </div>
 </section>
 
-<section class="firm" id="rsvp">
-  <div class="wrap">
-    <h2>RSVP</h2>
-    <div class="names-line">Neha & Pranjal Families</div>
-    <a class="btn wa" id="wa-rsvp" href="#" target="_blank" rel="noopener noreferrer">Confirm on WhatsApp</a>
-    <p class="small">Your presence is our greatest blessing.</p>
-  </div>
-</section>
-
 <footer>
   <p>SHUBH VIVAH • 31.01.2027</p>
   <p>NEHA WEDS PRANJAL</p>
@@ -276,12 +267,11 @@ footer p+p{margin-top:8px;color:var(--gold-light)}
   <a href="#gallery">Photos</a>
   <a href="#venue">Venue</a>
   <button type="button" id="audio-toggle">Song: Off</button>
-  <a class="wa-tab" id="wa-nav" href="#" target="_blank" rel="noopener noreferrer">RSVP</a>
 </nav>
 
 <div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo preview">
   <button class="close" type="button" id="lb-close" aria-label="Close preview">×</button>
-  <img id="lb-img" alt="">
+  <div id="lb-content"></div>
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -289,16 +279,14 @@ footer p+p{margin-top:8px;color:var(--gold-light)}
 <script>
 const WEDDING_CONFIG = {
   targetIsoIST: "2027-01-31T18:00:00+05:30",
-  whatsappNumber: "919999999999", // Replace with 91 + 10-digit number
-  whatsappMessage: "Namaste! Confirming our presence for Neha weds Pranjal on 31 Jan 2027 in Bikaner.",
   venueName: "Royal Haveli, Bikaner",
   venueAddress: "Rajasthan, India",
   mapsUrl: "https://maps.google.com/?q=Bikaner+Rajasthan",
   photos: [
-    { cap: "Haldi", src: "" },
-    { cap: "Mehendi", src: "" },
-    { cap: "Sangeet", src: "" },
-    { cap: "Pheras", src: "" }
+    { cap: "Haldi", src: "", theme: ["#f6b800", "#8c1a2e", "#fff3b0"] },
+    { cap: "Mehendi", src: "", theme: ["#1f6e43", "#5a0f1c", "#f3d78b"] },
+    { cap: "Sangeet", src: "", theme: ["#6d1224", "#3e0d45", "#ffd6a0"] },
+    { cap: "Pheras", src: "", theme: ["#5a0f1c", "#2d0609", "#f3d78b"] }
   ]
 };
 
@@ -374,49 +362,64 @@ window.addEventListener("scroll", () => {
   document.getElementById("progress").style.width = Math.min(100, Math.max(0, pct)) + "%";
 }, { passive: true });
 
-// Scratch card
+// Scratch card (sized reliably so foil never starts scratched)
 (() => {
+  const wrap = document.getElementById("scratch-wrap");
   const canvas = document.getElementById("scratch-canvas");
   const ctx = canvas.getContext("2d");
   const hint = document.getElementById("scratch-hint");
-  let drawing = false, revealed = false;
+  let drawing = false, revealed = false, strokes = 0;
+  let lastW = 0, lastH = 0;
 
   function fillFoil() {
+    if (revealed) return;
+    const rect = wrap.getBoundingClientRect();
+    const w = Math.round(rect.width);
+    const h = Math.round(rect.height);
+    if (w < 10 || h < 10) return;
+    if (w === lastW && h === lastH && canvas.width > 0) return;
+    lastW = w;
+    lastH = h;
+
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const rect = canvas.getBoundingClientRect();
-    canvas.width = Math.max(1, rect.width * dpr);
-    canvas.height = Math.max(1, rect.height * dpr);
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+    ctx.globalCompositeOperation = "source-over";
+
+    const grad = ctx.createLinearGradient(0, 0, w, h);
     grad.addColorStop(0, "#9b1b30");
     grad.addColorStop(0.5, "#5a0f1c");
     grad.addColorStop(1, "#7a1526");
     ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, rect.width, rect.height);
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.strokeStyle = "rgba(243,215,139,.65)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(10, 10, w - 20, h - 20);
+
     ctx.fillStyle = "#f3d78b";
     ctx.font = "600 18px Cinzel, serif";
     ctx.textAlign = "center";
-    ctx.fillText("SCRATCH SAVE THE DATE", rect.width / 2, rect.height / 2 + 6);
+    ctx.fillText("SCRATCH SAVE THE DATE", w / 2, h / 2 - 4);
+    ctx.font = "italic 17px 'Cormorant Garamond', Georgia, serif";
+    ctx.fillText("Swipe here to reveal", w / 2, h / 2 + 24);
   }
 
   function scratchAt(clientX, clientY) {
     if (revealed) return;
+    fillFoil();
     const rect = canvas.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     ctx.save();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalCompositeOperation = "destination-out";
     ctx.beginPath();
-    ctx.arc(clientX - rect.left, clientY - rect.top, 26, 0, Math.PI * 2);
+    ctx.arc(clientX - rect.left, clientY - rect.top, 28, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
-    checkReveal();
-  }
-
-  let strokes = 0;
-  function checkReveal() {
     strokes++;
-    if (strokes > 28 && !revealed) {
+    if (strokes > 28) {
       revealed = true;
       canvas.style.transition = "opacity .6s ease";
       canvas.style.opacity = "0";
@@ -425,19 +428,46 @@ window.addEventListener("scroll", () => {
     }
   }
 
-  fillFoil();
-  window.addEventListener("resize", () => { if (!revealed) fillFoil(); });
+  requestAnimationFrame(fillFoil);
+  window.addEventListener("load", fillFoil);
+  window.addEventListener("resize", () => { lastW = 0; fillFoil(); });
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(() => { lastW = 0; fillFoil(); }).observe(wrap);
+  }
   canvas.addEventListener("pointerdown", (e) => { drawing = true; scratchAt(e.clientX, e.clientY); });
   window.addEventListener("pointermove", (e) => { if (drawing) scratchAt(e.clientX, e.clientY); });
   window.addEventListener("pointerup", () => { drawing = false; });
 })();
 
-// Photo Wall & Lightbox
+// Photo Wall & Lightbox (SVG artwork fallback so frames never look empty)
 (() => {
   const frames = document.getElementById("photo-frames");
   const lb = document.getElementById("lightbox");
-  const lbImg = document.getElementById("lb-img");
+  const lbContent = document.getElementById("lb-content");
   const lbClose = document.getElementById("lb-close");
+
+  function makeArtSvg(photo) {
+    const [c1, c2, accent] = photo.theme || ["#5a0f1c", "#2d0609", "#f3d78b"];
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 300 400");
+    svg.classList.add("art");
+    svg.innerHTML = `
+      <defs>
+        <linearGradient id="g-${photo.cap}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="${c1}"/>
+          <stop offset="100%" stop-color="${c2}"/>
+        </linearGradient>
+      </defs>
+      <rect width="300" height="400" fill="url(#g-${photo.cap})"/>
+      <path d="M35 370 V155 Q35 45 150 45 Q265 45 265 155 V370 Z" fill="none" stroke="${accent}" stroke-width="3" opacity=".85"/>
+      <path d="M52 355 V160 Q52 65 150 65 Q248 65 248 160 V355" fill="none" stroke="${accent}" stroke-width="1.2" stroke-dasharray="5 4" opacity=".65"/>
+      <circle cx="150" cy="175" r="44" fill="none" stroke="${accent}" stroke-width="2" opacity=".75"/>
+      <text x="150" y="183" text-anchor="middle" fill="${accent}" font-family="Cinzel, serif" font-size="24" letter-spacing="4">N & P</text>
+      <text x="150" y="255" text-anchor="middle" fill="${accent}" font-family="Cinzel, serif" font-size="22" letter-spacing="3">${photo.cap.toUpperCase()}</text>
+      <text x="150" y="286" text-anchor="middle" fill="${accent}" font-family="Cormorant Garamond, serif" font-style="italic" font-size="18" opacity=".85">31 Jan 2027</text>
+    `;
+    return svg;
+  }
 
   WEDDING_CONFIG.photos.forEach((p) => {
     const hang = document.createElement("div");
@@ -448,18 +478,34 @@ window.addEventListener("scroll", () => {
 
     const inner = document.createElement("div");
     inner.className = "inner";
+
     if (p.src) {
       const img = document.createElement("img");
       img.src = p.src;
       img.alt = p.cap;
+      img.addEventListener("error", () => {
+        img.remove();
+        inner.appendChild(makeArtSvg(p));
+      });
       inner.appendChild(img);
       btn.addEventListener("click", () => {
-        lbImg.src = p.src;
-        lbImg.alt = p.cap;
+        lbContent.innerHTML = "";
+        const full = document.createElement("img");
+        full.src = p.src;
+        full.alt = p.cap;
+        lbContent.appendChild(full);
         lb.hidden = false;
       });
     } else {
-      inner.textContent = p.cap;
+      inner.appendChild(makeArtSvg(p));
+      btn.addEventListener("click", () => {
+        lbContent.innerHTML = "";
+        const full = makeArtSvg(p);
+        full.style.width = "min(86vw, 420px)";
+        full.style.height = "auto";
+        lbContent.appendChild(full);
+        lb.hidden = false;
+      });
     }
 
     btn.appendChild(inner);
@@ -478,14 +524,10 @@ window.addEventListener("scroll", () => {
   window.addEventListener("keydown", (e) => { if (e.key === "Escape" && !lb.hidden) closeLb(); });
 })();
 
-// Venue, Copy Link, WhatsApp
+// Venue & Copy Link
 document.getElementById("venue-name").textContent = WEDDING_CONFIG.venueName;
 document.getElementById("venue-address").textContent = WEDDING_CONFIG.venueAddress;
 document.getElementById("maps-btn").href = WEDDING_CONFIG.mapsUrl;
-
-const waHref = "https://wa.me/" + WEDDING_CONFIG.whatsappNumber + "?text=" + encodeURIComponent(WEDDING_CONFIG.whatsappMessage);
-document.getElementById("wa-rsvp").href = waHref;
-document.getElementById("wa-nav").href = waHref;
 
 document.getElementById("copy-link-btn").addEventListener("click", async () => {
   const url = window.location.href;
