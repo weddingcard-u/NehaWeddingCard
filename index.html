@@ -1,1 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Neha weds Pranjal. Shubh Vivah on 31 January 2027 in Bikaner. Haldi, Sangeet and Wedding functions, venue map and RSVP on WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<title>Neha weds Pranjal | Shubh Vivah 31.01.2027</title>
 
+<meta property="og:type" content="website">
+<meta property="og:title" content="Neha weds Pranjal | Shubh Vivah 31.01.2027">
+<meta property="og:description" content="Join us in Bikaner for Haldi, Sangeet & Shubh Vivah on 31 January 2027. Tap to open the animated invite with music.">
+<meta property="og:url" content="https://weddingcard-u.github.io/NehaWeddingCard/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235a0f1c'/%3E%3Ctext x='50%25' y='57%25' font-family='serif' font-size='28' font-weight='bold' fill='%23f3d78b' text-anchor='middle'%3ENP%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --maroon:#5a0f1c; --ruby:#9b1b30; --gold:#d4a24c; --gold-light:#f3d78b;
+  --saffron:#e8862a; --cream:#fff6e6; --ink:#2b0a10; --wa:#128c45;
+  --display:'Cinzel','Times New Roman',serif; --body:'Cormorant Garamond',Georgia,serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:var(--body);background:var(--cream);color:var(--ink);overflow-x:hidden;overflow-x:clip;font-size:19px;line-height:1.6;-webkit-text-size-adjust:100%}
+svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit}
+
+/* Gate */
+#gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:var(--maroon);overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#gate.open{background:transparent;pointer-events:none;visibility:hidden;transition:visibility 0s linear 1.6s}
+#gate .door{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#7a1526,var(--ruby));transition:transform 1.6s cubic-bezier(.7,0,.2,1)}
+#gate .door.l{left:0;border-right:2px solid var(--gold)}
+#gate .door.r{right:0;border-left:2px solid var(--gold)}
+#gate .door::after{content:"";position:absolute;inset:14px;border:1px solid rgba(243,215,139,.5);border-radius:200px 200px 0 0}
+#gate.open .door.l{transform:translateX(-100%)}
+#gate.open .door.r{transform:translateX(100%)}
+#gate .arch{position:relative;z-index:2;text-align:center;color:var(--gold-light);transition:opacity .8s,transform .8s;padding:20px}
+#gate.open .arch{opacity:0;transform:scale(1.15)}
+#gate h1{font-family:var(--display);font-size:clamp(28px,7vw,52px);letter-spacing:.12em;font-weight:600}
+#gate .arch p{font-style:italic;font-size:22px;margin-top:10px;opacity:.9}
+#gate .tap{margin-top:28px;font-family:var(--display);font-size:13px;letter-spacing:.2em;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* Hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 22px 60px;background:radial-gradient(circle at 50% 30%,#8c1a2e 0%,var(--maroon) 60%,#2d0609 100%);color:var(--gold-light);overflow:hidden}
+.hero .frame{position:relative;padding:44px 26px 40px;width:min(92vw,560px);border:1px solid var(--gold);border-radius:220px 220px 14px 14px;background:rgba(43,10,16,.35);box-shadow:0 0 0 6px rgba(212,162,76,.15),0 0 60px rgba(212,162,76,.25)}
+.om{font-family:var(--display);font-size:14px;letter-spacing:.3em;color:var(--gold)}
+.names{font-family:var(--display);font-size:clamp(40px,11vw,76px);font-weight:700;line-height:1.05;margin:16px 0 4px;text-shadow:0 2px 20px rgba(0,0,0,.4)}
+.amp{font-family:var(--body);font-style:italic;font-size:clamp(26px,6vw,40px);color:var(--saffron);display:block;margin:4px 0}
+.hero .date{font-family:var(--display);font-size:clamp(16px,4vw,22px);margin-top:18px;letter-spacing:.08em}
+.hero .sub{font-style:italic;font-size:20px;opacity:.9;margin-top:8px}
+
+.petal{position:fixed;top:-40px;pointer-events:none;z-index:50;width:14px;height:14px;border-radius:70% 0 70% 0;background:linear-gradient(135deg,var(--saffron),var(--ruby));opacity:.85;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(720deg)}}
+
+/* Sections */
+section{position:relative;padding:86px 22px;text-align:center}
+.wrap{max-width:720px;margin:0 auto}
+h2{font-family:var(--display);font-size:clamp(26px,6vw,38px);letter-spacing:.06em;font-weight:600;margin-bottom:10px}
+.rule{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold);margin:12px auto 26px;font-size:18px}
+.rule::before,.rule::after{content:"";width:70px;height:1px;background:currentColor}
+.letter{font-size:22px;line-height:1.7;font-style:italic}
+
+/* Scratch */
+.scratch-wrap{position:relative;width:min(92vw,520px);height:230px;margin:0 auto;border-radius:16px;overflow:hidden;box-shadow:0 14px 40px rgba(90,15,28,.35);border:2px solid var(--gold)}
+.scratch-under{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#fff1cf,#f6d88d);color:var(--maroon)}
+.scratch-under b{font-family:var(--display);font-size:clamp(26px,6vw,36px);letter-spacing:.05em}
+.scratch-under span{font-size:20px;font-style:italic}
+canvas#scratch{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
+.hint{margin-top:14px;font-size:16px;font-style:italic;color:var(--ruby)}
+
+/* Functions */
+.zone .panel{position:sticky;top:0;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:70px 20px;text-align:center;overflow:hidden}
+.panel.haldi{background:linear-gradient(170deg,#fff6b8 0%,#ffd23f 45%,#f4a300 100%);color:#4a2a00}
+.panel.sangeet{background:linear-gradient(170deg,#3e0d45 0%,#8e1f66 50%,#d9473f 100%);color:#fff3e6}
+.panel.vivah{background:linear-gradient(170deg,#2b0a10 0%,#6d1224 55%,#9b1b30 100%);color:var(--gold-light)}
+.panel .card{position:relative;z-index:2;width:min(92vw,560px);padding:44px 26px;border-radius:22px;background:rgba(255,255,255,.14);border:1px solid currentColor}
+.panel .tag{font-family:var(--display);font-size:13px;letter-spacing:.2em;opacity:.9}
+.panel h3{font-family:var(--display);font-size:clamp(34px,8vw,54px);margin:8px 0 14px;font-weight:700}
+.panel.sangeet h3{color:#ffd6a0}
+.panel.vivah h3{color:var(--gold)}
+.panel .when{font-size:24px;font-weight:600}
+.panel .time{font-size:21px;margin-top:4px;font-style:italic}
+.panel .note{margin-top:14px;font-size:18px;opacity:.92}
+.panel .ico{font-size:44px;margin-bottom:6px;display:inline-block}
+
+/* Photo Wall */
+.wall{background:linear-gradient(180deg,#fff0cf,#f6d9a0);padding:90px 22px 100px;overflow:hidden;position:relative}
+.wall .wrap{max-width:1040px;position:relative;z-index:1}
+.frames{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
+@media (max-width:700px){.frames{grid-template-columns:repeat(2,1fr);gap:18px}}
+.string{width:2px;height:50px;margin:0 auto;background:var(--maroon)}
+.photo{position:relative;background:linear-gradient(145deg,#d4a24c,#f3d78b,#b8862e);padding:12px;border-radius:6px;box-shadow:0 14px 26px rgba(43,10,16,.3)}
+.photo button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.photo .inner{position:relative;aspect-ratio:3/4;background:#3d0710;border:6px double #3d0710;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--gold-light);font-family:var(--display);font-size:15px;padding:12px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cap{display:block;font-family:var(--display);font-size:20px;color:var(--maroon);margin-top:12px;letter-spacing:.08em}
+
+/* Lightbox */
+#lightbox{position:fixed;inset:0;z-index:90;background:rgba(20,4,8,.92);display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+#lightbox img{max-width:100%;max-height:88vh;border:6px solid var(--gold);border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#lightbox .close{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;background:var(--gold);color:var(--maroon);border:0;border-radius:50%;width:44px;height:44px;font-size:22px;font-weight:700;cursor:pointer}
+
+/* Buttons & Venue */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:8px 6px;padding:14px 24px;border-radius:40px;background:var(--ruby);color:var(--gold-light);text-decoration:none;font-family:var(--display);font-size:14px;letter-spacing:.12em;border:0;cursor:pointer;box-shadow:0 8px 20px rgba(155,27,48,.35);transition:transform .25s;-webkit-tap-highlight-color:transparent}
+.btn:hover,.btn:focus-visible{transform:translateY(-3px);outline:2px solid var(--gold);outline-offset:3px}
+.btn.wa{background:var(--wa);color:#fff;box-shadow:0 8px 20px rgba(18,140,69,.35)}
+.venue{background:#fff0d2;border:1px dashed var(--ruby);border-radius:18px;padding:28px 22px}
+.venue h3{font-family:var(--display);color:var(--maroon);font-size:26px;margin-bottom:6px}
+
+/* Countdown & RSVP */
+.countdown,.firm{background:var(--maroon);color:var(--gold-light)}
+.count{display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.count div{min-width:78px;padding:14px 8px;border:1px solid var(--gold);border-radius:10px;background:rgba(0,0,0,.25)}
+.count b{display:block;font-family:var(--display);font-size:32px;color:var(--gold-light)}
+.count span{font-size:12px;letter-spacing:.15em;text-transform:uppercase;font-family:var(--display);color:var(--gold)}
+.count-label{font-style:italic;font-size:20px}
+.count-done{font-family:var(--display);font-size:22px;color:var(--gold-light);margin-top:20px}
+.firm .names-line{font-family:var(--display);font-size:20px;letter-spacing:.06em;margin:6px 0}
+.firm .small{font-size:17px;font-style:italic;opacity:.85;margin-top:8px}
+
+footer{padding:40px 20px 110px;text-align:center;background:#2b0a10;color:var(--gold);font-family:var(--display);font-size:13px;letter-spacing:.2em}
+footer p+p{margin-top:8px;color:var(--gold-light)}
+
+/* Bottom Nav */
+.nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:60;display:flex;gap:4px;background:rgba(43,10,16,.94);border:1px solid var(--gold);border-radius:40px;padding:6px 8px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav::-webkit-scrollbar{display:none}
+.nav a,.nav button{color:var(--gold-light);text-decoration:none;font-family:var(--display);font-size:11px;letter-spacing:.08em;padding:8px 9px;border-radius:20px;background:none;border:0;cursor:pointer;white-space:nowrap}
+.nav a:focus-visible,.nav a:hover,.nav button:focus-visible,.nav button:hover{background:var(--ruby)}
+.nav .wa-tab{color:#7ef0a8}
+
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--saffron),var(--gold),var(--ruby));z-index:70}
+#toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--maroon);color:var(--gold-light);padding:10px 18px;border-radius:24px;font-size:16px;z-index:80;opacity:0;transition:opacity .3s;pointer-events:none;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+<audio id="song" src="./song.mp3" loop preload="auto" playsinline webkit-playsinline></audio>
+
+<div id="gate" role="button" tabindex="0" aria-label="Open wedding invitation and play song">
+  <div class="door l" aria-hidden="true"></div>
+  <div class="door r" aria-hidden="true"></div>
+  <div class="arch">
+    <div class="om">SHUBH VIVAH</div>
+    <h1>NEHA & PRANJAL</h1>
+    <p>31 January 2027 • Bikaner</p>
+    <div class="tap">TAP TO ENTER & PLAY SONG</div>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="frame">
+    <div class="om">ॐ SHRI GANESHAY NAMAH</div>
+    <h1 class="names">Neha<span class="amp">weds</span>Pranjal</h1>
+    <div class="date">31 JANUARY 2027</div>
+    <div class="sub">Royal Rajwada Celebrations in Bikaner</div>
+  </div>
+</header>
+
+<section id="blessings">
+  <div class="wrap">
+    <h2>A Royal Invitation</h2>
+    <div class="rule">✦</div>
+    <p class="letter">With the blessings of our elders and joy in our hearts, we invite you to celebrate the union of Neha and Pranjal amidst Rajasthani warmth, music, and tradition.</p>
+  </div>
+</section>
+
+<section id="scratch">
+  <div class="wrap">
+    <h2>Scratch To Reveal</h2>
+    <div class="rule">✦</div>
+    <div class="scratch-wrap">
+      <div class="scratch-under">
+        <b>31 JAN 2027</b>
+        <span>Shubh Vivah • Bikaner</span>
+      </div>
+      <canvas id="scratch-canvas"></canvas>
+    </div>
+    <p class="hint" id="scratch-hint">Rub or swipe with your finger / mouse to reveal the date</p>
+  </div>
+</section>
+
+<div class="zone" id="functions">
+  <div class="panel haldi">
+    <div class="card">
+      <div class="tag">FUNCTION I</div>
+      <div class="ico" aria-hidden="true">🌼</div>
+      <h3>Haldi</h3>
+      <div class="when">30 January 2027</div>
+      <div class="time">10:00 AM onwards</div>
+      <p class="note">Wear yellow or marigold shades for morning blessings.</p>
+    </div>
+  </div>
+  <div class="panel sangeet">
+    <div class="card">
+      <div class="tag">FUNCTION II</div>
+      <div class="ico" aria-hidden="true">🎶</div>
+      <h3>Sangeet</h3>
+      <div class="when">30 January 2027</div>
+      <div class="time">7:30 PM onwards</div>
+      <p class="note">Folk rhythms, dances, and an evening under the stars.</p>
+    </div>
+  </div>
+  <div class="panel vivah">
+    <div class="card">
+      <div class="tag">FUNCTION III</div>
+      <div class="ico" aria-hidden="true">🕯</div>
+      <h3>Shubh Vivah</h3>
+      <div class="when">31 January 2027</div>
+      <div class="time">Baraat & Pheras</div>
+      <p class="note">Join us as Neha and Pranjal take their sacred vows.</p>
+    </div>
+  </div>
+</div>
+
+<section class="wall" id="gallery">
+  <div class="wrap">
+    <h2>Moments</h2>
+    <div class="rule">✦</div>
+    <div class="frames" id="photo-frames"></div>
+  </div>
+</section>
+
+<section id="venue">
+  <div class="wrap">
+    <h2>Venue</h2>
+    <div class="rule">✦</div>
+    <div class="venue">
+      <h3 id="venue-name">Royal Haveli, Bikaner</h3>
+      <p id="venue-address">Rajasthan, India</p>
+      <a class="btn" id="maps-btn" href="https://maps.google.com/?q=Bikaner+Rajasthan" target="_blank" rel="noopener noreferrer">Open Google Maps</a>
+      <button class="btn" type="button" id="copy-link-btn">Copy Invite Link</button>
+    </div>
+  </div>
+</section>
+
+<section class="countdown">
+  <div class="wrap">
+    <p class="count-label">Counting down to Shubh Vivah (IST)</p>
+    <div class="count" id="countdown-grid">
+      <div><b id="cd-days">--</b><span>Days</span></div>
+      <div><b id="cd-hours">--</b><span>Hours</span></div>
+      <div><b id="cd-mins">--</b><span>Mins</span></div>
+      <div><b id="cd-secs">--</b><span>Secs</span></div>
+    </div>
+    <p class="count-done" id="cd-done" hidden>Shubh Vivah Celebrations Have Begun!</p>
+  </div>
+</section>
+
+<section class="firm" id="rsvp">
+  <div class="wrap">
+    <h2>RSVP</h2>
+    <div class="names-line">Neha & Pranjal Families</div>
+    <a class="btn wa" id="wa-rsvp" href="#" target="_blank" rel="noopener noreferrer">Confirm on WhatsApp</a>
+    <p class="small">Your presence is our greatest blessing.</p>
+  </div>
+</section>
+
+<footer>
+  <p>SHUBH VIVAH • 31.01.2027</p>
+  <p>NEHA WEDS PRANJAL</p>
+</footer>
+
+<nav class="nav" aria-label="Quick navigation">
+  <a href="#top">Top</a>
+  <a href="#functions">Events</a>
+  <a href="#gallery">Photos</a>
+  <a href="#venue">Venue</a>
+  <button type="button" id="audio-toggle">Song: Off</button>
+  <a class="wa-tab" id="wa-nav" href="#" target="_blank" rel="noopener noreferrer">RSVP</a>
+</nav>
+
+<div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo preview">
+  <button class="close" type="button" id="lb-close" aria-label="Close preview">×</button>
+  <img id="lb-img" alt="">
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const WEDDING_CONFIG = {
+  targetIsoIST: "2027-01-31T18:00:00+05:30",
+  whatsappNumber: "919999999999", // Replace with 91 + 10-digit number
+  whatsappMessage: "Namaste! Confirming our presence for Neha weds Pranjal on 31 Jan 2027 in Bikaner.",
+  venueName: "Royal Haveli, Bikaner",
+  venueAddress: "Rajasthan, India",
+  mapsUrl: "https://maps.google.com/?q=Bikaner+Rajasthan",
+  photos: [
+    { cap: "Haldi", src: "" },
+    { cap: "Mehendi", src: "" },
+    { cap: "Sangeet", src: "" },
+    { cap: "Pheras", src: "" }
+  ]
+};
+
+const song = document.getElementById("song");
+const audioToggle = document.getElementById("audio-toggle");
+const gate = document.getElementById("gate");
+const toast = document.getElementById("toast");
+let toastTimer;
+
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+}
+
+function syncAudioUI() {
+  audioToggle.textContent = song.paused ? "Song: Off" : "Song: On";
+}
+
+function playSong() {
+  const p = song.play();
+  if (p && typeof p.then === "function") {
+    p.then(syncAudioUI).catch(() => {
+      syncAudioUI();
+      showToast("Tap 'Song: Off' if audio didn't start");
+    });
+  }
+}
+
+function openGate() {
+  if (gate.classList.contains("open")) return;
+  gate.classList.add("open");
+  playSong();
+  spawnPetals(24);
+}
+
+gate.addEventListener("click", openGate);
+gate.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    openGate();
+  }
+});
+
+audioToggle.addEventListener("click", () => {
+  if (song.paused) {
+    playSong();
+  } else {
+    song.pause();
+    syncAudioUI();
+  }
+});
+song.addEventListener("error", () => showToast("Add song.mp3 to repo root for music"));
+
+function spawnPetals(count) {
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement("div");
+    el.className = "petal";
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.setProperty("--dx", (Math.random() * 180 - 90) + "px");
+    el.style.animationDuration = (4.5 + Math.random() * 4) + "s";
+    el.style.animationDelay = (Math.random() * 1.2) + "s";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 9500);
+  }
+}
+
+// Progress bar
+window.addEventListener("scroll", () => {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+  document.getElementById("progress").style.width = Math.min(100, Math.max(0, pct)) + "%";
+}, { passive: true });
+
+// Scratch card
+(() => {
+  const canvas = document.getElementById("scratch-canvas");
+  const ctx = canvas.getContext("2d");
+  const hint = document.getElementById("scratch-hint");
+  let drawing = false, revealed = false;
+
+  function fillFoil() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = Math.max(1, rect.width * dpr);
+    canvas.height = Math.max(1, rect.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+    grad.addColorStop(0, "#9b1b30");
+    grad.addColorStop(0.5, "#5a0f1c");
+    grad.addColorStop(1, "#7a1526");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, rect.width, rect.height);
+    ctx.fillStyle = "#f3d78b";
+    ctx.font = "600 18px Cinzel, serif";
+    ctx.textAlign = "center";
+    ctx.fillText("SCRATCH SAVE THE DATE", rect.width / 2, rect.height / 2 + 6);
+  }
+
+  function scratchAt(clientX, clientY) {
+    if (revealed) return;
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    ctx.save();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.beginPath();
+    ctx.arc(clientX - rect.left, clientY - rect.top, 26, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    checkReveal();
+  }
+
+  let strokes = 0;
+  function checkReveal() {
+    strokes++;
+    if (strokes > 28 && !revealed) {
+      revealed = true;
+      canvas.style.transition = "opacity .6s ease";
+      canvas.style.opacity = "0";
+      hint.textContent = "Date revealed: 31 January 2027";
+      setTimeout(() => { canvas.hidden = true; }, 650);
+    }
+  }
+
+  fillFoil();
+  window.addEventListener("resize", () => { if (!revealed) fillFoil(); });
+  canvas.addEventListener("pointerdown", (e) => { drawing = true; scratchAt(e.clientX, e.clientY); });
+  window.addEventListener("pointermove", (e) => { if (drawing) scratchAt(e.clientX, e.clientY); });
+  window.addEventListener("pointerup", () => { drawing = false; });
+})();
+
+// Photo Wall & Lightbox
+(() => {
+  const frames = document.getElementById("photo-frames");
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lb-img");
+  const lbClose = document.getElementById("lb-close");
+
+  WEDDING_CONFIG.photos.forEach((p) => {
+    const hang = document.createElement("div");
+    hang.className = "hang";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.setAttribute("aria-label", "Preview " + p.cap);
+
+    const inner = document.createElement("div");
+    inner.className = "inner";
+    if (p.src) {
+      const img = document.createElement("img");
+      img.src = p.src;
+      img.alt = p.cap;
+      inner.appendChild(img);
+      btn.addEventListener("click", () => {
+        lbImg.src = p.src;
+        lbImg.alt = p.cap;
+        lb.hidden = false;
+      });
+    } else {
+      inner.textContent = p.cap;
+    }
+
+    btn.appendChild(inner);
+    hang.innerHTML = '<div class="string" aria-hidden="true"></div><div class="photo"></div>';
+    hang.querySelector(".photo").appendChild(btn);
+    const cap = document.createElement("span");
+    cap.className = "cap";
+    cap.textContent = p.cap;
+    hang.appendChild(cap);
+    frames.appendChild(hang);
+  });
+
+  function closeLb() { lb.hidden = true; }
+  lbClose.addEventListener("click", closeLb);
+  lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+  window.addEventListener("keydown", (e) => { if (e.key === "Escape" && !lb.hidden) closeLb(); });
+})();
+
+// Venue, Copy Link, WhatsApp
+document.getElementById("venue-name").textContent = WEDDING_CONFIG.venueName;
+document.getElementById("venue-address").textContent = WEDDING_CONFIG.venueAddress;
+document.getElementById("maps-btn").href = WEDDING_CONFIG.mapsUrl;
+
+const waHref = "https://wa.me/" + WEDDING_CONFIG.whatsappNumber + "?text=" + encodeURIComponent(WEDDING_CONFIG.whatsappMessage);
+document.getElementById("wa-rsvp").href = waHref;
+document.getElementById("wa-nav").href = waHref;
+
+document.getElementById("copy-link-btn").addEventListener("click", async () => {
+  const url = window.location.href;
+  try {
+    await navigator.clipboard.writeText(url);
+    showToast("Invite link copied");
+  } catch {
+    showToast(url);
+  }
+});
+
+// Countdown
+(() => {
+  const target = new Date(WEDDING_CONFIG.targetIsoIST).getTime();
+  const dEl = document.getElementById("cd-days");
+  const hEl = document.getElementById("cd-hours");
+  const mEl = document.getElementById("cd-mins");
+  const sEl = document.getElementById("cd-secs");
+  const grid = document.getElementById("countdown-grid");
+  const done = document.getElementById("cd-done");
+
+  function tick() {
+    const diff = target - Date.now();
+    if (diff <= 0) {
+      grid.hidden = true;
+      done.hidden = false;
+      return;
+    }
+    dEl.textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+    hEl.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+    mEl.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+    sEl.textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
